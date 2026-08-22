@@ -1,0 +1,20 @@
+[project]
+name = "biensoxe"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "dvc>=3.67.1",
+    "gdown>=4.4.0",
+    "imutils>=0.5.4",
+    "measure>=0.5.1",
+    "numpy>=2.5.2",
+    "opencv-python>=5.0.0.93",
+    "pillow>=10.2.0",
+    "scikit-image>=0.26.0",
+    "setuptools<81",
+    "tensorflow>=2.21.0",
+    "ultralytics>=8.4.121",
+    "vietocr>=0.3.13",
+]
