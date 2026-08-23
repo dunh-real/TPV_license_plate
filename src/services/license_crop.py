@@ -87,16 +87,16 @@ class LicensePlateDetector:
         return cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
     def detect_and_crop(self, image):
-        results = self.model.predict(image = image)
+        results = self.model.predict(image = image, verbose = False)
         cropped_plates = []
 
         for r in results:
             for box in r.boxes:
                 x1, y1, x2, y2 = map(int, box.xyxy[0])
-                conf = box.conf[0].item() if hasattr(box, 'conf') else 0.0
+                # conf = box.conf[0].item() if hasattr(box, 'conf') else 0.0
 
                 license_plate = image[y1:y2, x1:x2]
-                cropped_plates.append(license_plate)
+                cropped_plates.append((license_plate, (x1, y1, x2, y2)))
 
         return cropped_plates
 
