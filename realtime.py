@@ -1,3 +1,4 @@
+import argparse
 import cv2
 from pathlib import Path
 from src.services.license_crop import LicensePlateDetector
@@ -5,17 +6,22 @@ from src.services.get_characters import LicensePlateRecognizer
 import torch
 
 def main():
+    parser = argparse.ArgumentParser(description="License Plate Recognition on Camera or Video")
+    parser.add_argument("--source", type=str, default="0", help="Camera ID (e.g. 0) or path to video file")
+    args = parser.parse_args()
+
+    source = int(args.source) if args.source.isdigit() else args.source
+
     model_path = 'models/best.pt'
     detector = LicensePlateDetector(model_path)
     recognizer = LicensePlateRecognizer(config_name = 'vgg_transformer', device = 'cuda' if torch.cuda.is_available() else 'cpu')
 
-    # thay ID cua camera o day
-    cap = cv2.VideoCapture(0)
+    cap = cv2.VideoCapture(source)
 
     if not cap.isOpened():
-        print("Cannot connect to the camera!")
+        print(f"Cannot open video source: {args.source}")
         return
-    print("Camera connected. Press 'q' to quit")
+    print("Source opened. Press 'q' to quit")
 
     while True:
         ret, frame = cap.read()

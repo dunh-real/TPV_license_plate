@@ -28,9 +28,9 @@ class YOLOv8n:
     def __init__(self, model_path = './best.pt'):
         self.model = YOLO(model_path)
     
-    def predict(self, image):
+    def predict(self, image, verbose=False):
         # predict the image
-        results = self.model(image)
+        results = self.model(image, verbose=verbose)
         return results
     
     def train(self, data_yaml_path, epochs, batch_size, img_size, model_name):
